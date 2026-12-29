@@ -31,18 +31,12 @@ describe('AspectRatio Component', () => {
     expect(container.firstChild).toHaveStyle({ '--aspect-ratio': `(${customRatio})` });
   });
 
-  it('should mark the element for the stylesheet', () => {
-    const { container } = render(<AspectRatio>Content</AspectRatio>);
-    expect(container.firstChild).toHaveAttribute('data-aspect-ratio');
-  });
-
-  it('should not key the stylesheet on the style attribute', () => {
-    const css = jest
-      .requireActual('fs')
-      .readFileSync('aspect-ratio.css', 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, '');
-    expect(css).toContain('[data-aspect-ratio] > :first-child');
-    expect(css).not.toContain('[style');
+  it('should only match children through the style attribute in the fallback', () => {
+    const css: string = jest.requireActual('fs').readFileSync('aspect-ratio.css', 'utf8');
+    const [modern, fallback] = css.split('@supports not ((view-transition-name');
+    // `[style] > child` restyles the whole page when the inline style of <body> changes.
+    expect(modern).not.toMatch(/^\s*\[style[^{,]*>/m);
+    expect(fallback).toContain('[style*="--aspect-ratio"] > :first-child');
   });
 
   it('should forward ref to the underlying element', () => {

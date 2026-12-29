@@ -6,10 +6,10 @@ const {width, height, scale} = Dimensions.get("window"),
     vmax = Math.max(vw, vh);
 
 export default StyleSheet.create({
-    "[data-aspect-ratio] > :first-child": {
+    "[style*=\"--aspect-ratio\"] > :first-child": {
         "width": "100%"
     },
-    "[data-aspect-ratio] > img": {
+    "[style*=\"--aspect-ratio\"] > img": {
         "height": "auto"
     }
 });

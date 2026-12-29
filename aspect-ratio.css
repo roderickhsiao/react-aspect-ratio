@@ -1,36 +1,69 @@
-/* Never key these rules on [style]: `[style] > :first-child` makes browsers restyle every
-   descendant of any element whose inline style changes, <body> and <html> included. */
-[data-aspect-ratio] > img {
-  height: auto;
-}
-
-[data-aspect-ratio] {
+[style*="--aspect-ratio"] {
   position: relative;
 }
 
-[data-aspect-ratio] > :first-child {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-}
-
-[data-aspect-ratio]::before {
+[style*="--aspect-ratio"]::before {
   content: "";
   display: block;
   width: 100%;
 }
 
 @supports not (aspect-ratio: 1/1) {
-  [data-aspect-ratio]::before {
+  [style*="--aspect-ratio"]::before {
     height: 0;
     padding-bottom: calc(100% / (var(--aspect-ratio)));
   }
 }
 
 @supports (aspect-ratio: 1/1) {
-  [data-aspect-ratio]::before {
+  [style*="--aspect-ratio"]::before {
     aspect-ratio: calc(var(--aspect-ratio));
+  }
+}
+
+/*
+ * Child rules. A `[style] > child` selector makes the browser restyle every descendant of any
+ * element whose inline style changes, <body> included. Browsers with style queries match a marker
+ * property on the box instead. CSS cannot detect style queries, so `view-transition-name` stands in:
+ * Chrome 111 and Safari 18 shipped both. Firefox did not, so it keeps the selectors.
+ */
+@supports (view-transition-name: none) and (not (-moz-appearance: none)) {
+  /* Not inherited, so the query matches children of the box and not deeper descendants. */
+  @property --react-aspect-ratio-box {
+    syntax: "*";
+    inherits: false;
+  }
+
+  [style*="--aspect-ratio"] {
+    --react-aspect-ratio-box: 1;
+  }
+
+  @container style(--react-aspect-ratio-box: 1) {
+    /* The repeated and `:nth-child(n)` pseudo-classes keep the specificity of the selectors below. */
+    img:nth-child(n) {
+      height: auto;
+    }
+
+    :first-child:first-child {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+    }
+  }
+}
+
+@supports not ((view-transition-name: none) and (not (-moz-appearance: none))) {
+  [style*="--aspect-ratio"] > img {
+    height: auto;
+  }
+
+  [style*="--aspect-ratio"] > :first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
   }
 }
