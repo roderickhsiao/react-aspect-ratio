@@ -28,17 +28,20 @@
  * which is built on style queries. Browsers without it keep the selectors.
  */
 @supports (color: if(style(--x: 1): red)) {
-  /* Not inherited, so the query matches children of the box and not deeper descendants. */
-  @property --react-aspect-ratio-box {
-    syntax: "*";
-    inherits: false;
-  }
-
   [style*="--aspect-ratio"] {
     --react-aspect-ratio-box: 1;
   }
 
   @container style(--react-aspect-ratio-box: 1) {
+    /*
+     * Each child resets the marker, so deeper descendants do not match. `@property` with
+     * `inherits: false` does not work here: shadow roots ignore it, and a `<slot>` must inherit
+     * the marker to pass it to slotted children.
+     */
+    * {
+      --react-aspect-ratio-box: initial;
+    }
+
     /* The repeated and `:nth-child(n)` pseudo-classes keep the specificity of the selectors below. */
     img:nth-child(n) {
       height: auto;
