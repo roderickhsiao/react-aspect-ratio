@@ -1,5 +1,19 @@
 # Migration Guide
 
+## 2.0 → 2.1
+
+The CSS now targets `[data-aspect-ratio]` instead of `[style*="--aspect-ratio"]`. `AspectRatio` adds the
+attribute for you, so nothing changes if you render the component.
+
+You need to act only if you:
+
+* use `aspect-ratio.css` without the component: add `data-aspect-ratio` next to the `--aspect-ratio` custom property;
+* copied the CSS into your project: copy it again, or keep your copy, which still works;
+* have snapshots of the markup: update them for the new attribute.
+
+Why: with the old selector, any inline style change on an element made the browser recalculate styles for every
+descendant. A scroll lock that sets `document.body.style.overflow` restyled the whole page.
+
 ## 1.x → 2.0
 
 `2.0` drops the legacy React 15.6 build and the `forwardRef` wrapper. For most apps the upgrade is

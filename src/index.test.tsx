@@ -31,6 +31,20 @@ describe('AspectRatio Component', () => {
     expect(container.firstChild).toHaveStyle({ '--aspect-ratio': `(${customRatio})` });
   });
 
+  it('should mark the element for the stylesheet', () => {
+    const { container } = render(<AspectRatio>Content</AspectRatio>);
+    expect(container.firstChild).toHaveAttribute('data-aspect-ratio');
+  });
+
+  it('should not key the stylesheet on the style attribute', () => {
+    const css = jest
+      .requireActual('fs')
+      .readFileSync('aspect-ratio.css', 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toContain('[data-aspect-ratio] > :first-child');
+    expect(css).not.toContain('[style');
+  });
+
   it('should forward ref to the underlying element', () => {
     const ref = createRef<HTMLDivElement>();
     const { container } = render(<AspectRatio ref={ref}>Content</AspectRatio>);

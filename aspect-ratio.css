@@ -1,12 +1,14 @@
-[style*="--aspect-ratio"] > img {
+/* Never key these rules on [style]: `[style] > :first-child` makes browsers restyle every
+   descendant of any element whose inline style changes, <body> and <html> included. */
+[data-aspect-ratio] > img {
   height: auto;
 }
 
-[style*="--aspect-ratio"] {
+[data-aspect-ratio] {
   position: relative;
 }
 
-[style*="--aspect-ratio"] > :first-child {
+[data-aspect-ratio] > :first-child {
   position: absolute;
   top: 0;
   left: 0;
@@ -14,21 +16,21 @@
   width: 100%;
 }
 
-[style*="--aspect-ratio"]::before {
+[data-aspect-ratio]::before {
   content: "";
   display: block;
   width: 100%;
 }
 
 @supports not (aspect-ratio: 1/1) {
-  [style*="--aspect-ratio"]::before {
+  [data-aspect-ratio]::before {
     height: 0;
     padding-bottom: calc(100% / (var(--aspect-ratio)));
   }
 }
 
 @supports (aspect-ratio: 1/1) {
-  [style*="--aspect-ratio"]::before {
+  [data-aspect-ratio]::before {
     aspect-ratio: calc(var(--aspect-ratio));
   }
 }

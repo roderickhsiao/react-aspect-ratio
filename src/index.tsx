@@ -19,7 +19,7 @@ export function AspectRatio({
   } as CSSProperties;
 
   return (
-    <div className={className} style={newStyle} {...restProps}>
+    <div className={className} style={newStyle} {...restProps} data-aspect-ratio="">
       {children}
     </div>
   );

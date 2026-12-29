@@ -125,44 +125,46 @@ import { AspectRatio } from 'react-aspect-ratio';
 ### CSS (Inspired by Thierry)
 
 ```css
-[style*="--aspect-ratio"] > :first-child {
+[data-aspect-ratio] > :first-child {
   width: 100%;
 }
 
-[style*="--aspect-ratio"] > img {
+[data-aspect-ratio] > img {
   height: auto;
 }
 
-[style*="--aspect-ratio"] {
+[data-aspect-ratio] {
   position: relative;
 }
 
-[style*="--aspect-ratio"] > :first-child {
+[data-aspect-ratio] > :first-child {
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
 }
 
-[style*="--aspect-ratio"]::before {
+[data-aspect-ratio]::before {
   content: "";
   display: block;
 }
 
 @supports not (aspect-ratio: 1/1) {
-  [style*="--aspect-ratio"]::before {
+  [data-aspect-ratio]::before {
     height: 0;
     padding-bottom: calc(100% / (var(--aspect-ratio)));
   }
 }
 @supports (aspect-ratio: 1/1) {
-  [style*="--aspect-ratio"]::before {
+  [data-aspect-ratio]::before {
     aspect-ratio: calc(var(--aspect-ratio));
   }
 }
 ```
 
-- We use `[style*="--aspect-ratio"]` as a hook to target the appropriate boxes
+- We use `[data-aspect-ratio]`, which the component adds, as a hook to target the appropriate boxes. If you use the CSS
+  without the component, add the attribute next to the custom property:
+  `<div data-aspect-ratio style="--aspect-ratio: (16/9)">`
 - We stretch the inner box regardless of support for custom property
 - We make sure the height of images comes from their intrinsic ratio rather than their height attribute
 - We style the container as a containing block (so the inner box references that ancestor for its positioning)

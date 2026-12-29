@@ -3,6 +3,7 @@
 exports[`AspectRatio Component should render correctly 1`] = `
 <div
   class="react-aspect-ratio-placeholder"
+  data-aspect-ratio=""
   style="--aspect-ratio: (1);"
 >
   Content
