@@ -83,7 +83,7 @@ export function ImageStringAsRatio() {
               style={{ maxWidth: '300px', margin: 'auto' }}
             >
               <img
-                src="https://upload.wikimedia.org/wikipedia/en/7/7d/Minions_characters.png"
+                src="https://picsum.photos/id/237/600/330"
                 alt="demo"
               />
             </AspectRatio>
@@ -142,15 +142,15 @@ export function BackgroundImage() {
 export function Gallery() {
   const images = [
     {
-      src: 'http://pbs.twimg.com/media/CO-ghuGWEAAGsFd.jpg',
+      src: 'https://pbs.twimg.com/media/CO-ghuGWEAAGsFd.jpg',
       ratio: '261/393',
     },
     {
-      src: 'http://static.boredpanda.com/blog/wp-content/uploads/2015/04/bulldog-puppy-cute-dog-photography-23__605.jpg',
+      src: 'https://static.boredpanda.com/blog/wp-content/uploads/2015/04/bulldog-puppy-cute-dog-photography-23__605.jpg',
       ratio: '550/393',
     },
     {
-      src: 'http://static.boredpanda.com/blog/wp-content/uploads/2015/04/bulldog-puppy-cute-dog-photography-5__605.jpg',
+      src: 'https://static.boredpanda.com/blog/wp-content/uploads/2015/04/bulldog-puppy-cute-dog-photography-5__605.jpg',
       ratio: '599/393',
     },
     {
