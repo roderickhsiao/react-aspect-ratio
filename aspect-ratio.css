@@ -1,17 +1,5 @@
-[style*="--aspect-ratio"] > img {
-  height: auto;
-}
-
 [style*="--aspect-ratio"] {
   position: relative;
-}
-
-[style*="--aspect-ratio"] > :first-child {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
 }
 
 [style*="--aspect-ratio"]::before {
@@ -30,5 +18,53 @@
 @supports (aspect-ratio: 1/1) {
   [style*="--aspect-ratio"]::before {
     aspect-ratio: calc(var(--aspect-ratio));
+  }
+}
+
+/*
+ * Child rules. With `[style] > child`, an inline style change on any element, <body> included,
+ * restyles all its descendants. A style query on a marker property avoids that. `@supports` cannot
+ * test `@container style()`, so it tests `if(style())`, which is built on style queries.
+ */
+@supports (color: if(style(--x: 1): red)) {
+  [style*="--aspect-ratio"] {
+    --react-aspect-ratio-box: 1;
+  }
+
+  @container style(--react-aspect-ratio-box: 1) {
+    /*
+     * Stop the marker at the children. `@property` with `inherits: false` cannot do this: shadow
+     * roots ignore it, and a `<slot>` must inherit the marker for its slotted children.
+     */
+    * {
+      --react-aspect-ratio-box: initial;
+    }
+
+    /* The extra pseudo-classes match the specificity of the fallback selectors. */
+    img:nth-child(n) {
+      height: auto;
+    }
+
+    :first-child:first-child {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+    }
+  }
+}
+
+@supports not (color: if(style(--x: 1): red)) {
+  [style*="--aspect-ratio"] > img {
+    height: auto;
+  }
+
+  [style*="--aspect-ratio"] > :first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
   }
 }

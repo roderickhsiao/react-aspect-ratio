@@ -1,6 +1,6 @@
 {
   "name": "react-aspect-ratio",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "React Component to maintain a consistent width-to-height ratio (aspect ratio), preventing cumulative layout shift.",
   "author": "Roderick Hsiao <roderickhsiao@gmail.com>",
   "repository": {

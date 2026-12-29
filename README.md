@@ -163,6 +163,11 @@ import { AspectRatio } from 'react-aspect-ratio';
 ```
 
 - We use `[style*="--aspect-ratio"]` as a hook to target the appropriate boxes
+- In browsers with [`if(style())`](https://developer.mozilla.org/en-US/docs/Web/CSS/if), the shipped file matches the
+  children with a style query instead of `[style] > child`, so an inline style change on `<body>` does not restyle the
+  whole page. Other browsers use the selectors above. The layout is the same, except when a custom element has
+  `--aspect-ratio` in its own `style` and its shadow root also loads this file: the first element in the shadow root is
+  stretched instead of the slotted child.
 - We stretch the inner box regardless of support for custom property
 - We make sure the height of images comes from their intrinsic ratio rather than their height attribute
 - We style the container as a containing block (so the inner box references that ancestor for its positioning)
