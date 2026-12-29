@@ -22,10 +22,9 @@
 }
 
 /*
- * Child rules. A `[style] > child` selector makes the browser restyle every descendant of any
- * element whose inline style changes, <body> included. Browsers with style queries match a marker
- * property on the box instead. `@supports` cannot test `@container style()`, so it tests `if(style())`,
- * which is built on style queries. Browsers without it keep the selectors.
+ * Child rules. With `[style] > child`, an inline style change on any element, <body> included,
+ * restyles all its descendants. A style query on a marker property avoids that. `@supports` cannot
+ * test `@container style()`, so it tests `if(style())`, which is built on style queries.
  */
 @supports (color: if(style(--x: 1): red)) {
   [style*="--aspect-ratio"] {
@@ -34,15 +33,14 @@
 
   @container style(--react-aspect-ratio-box: 1) {
     /*
-     * Each child resets the marker, so deeper descendants do not match. `@property` with
-     * `inherits: false` does not work here: shadow roots ignore it, and a `<slot>` must inherit
-     * the marker to pass it to slotted children.
+     * Stop the marker at the children. `@property` with `inherits: false` cannot do this: shadow
+     * roots ignore it, and a `<slot>` must inherit the marker for its slotted children.
      */
     * {
       --react-aspect-ratio-box: initial;
     }
 
-    /* The repeated and `:nth-child(n)` pseudo-classes keep the specificity of the selectors below. */
+    /* The extra pseudo-classes match the specificity of the fallback selectors. */
     img:nth-child(n) {
       height: auto;
     }
