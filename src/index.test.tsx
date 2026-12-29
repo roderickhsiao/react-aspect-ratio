@@ -33,7 +33,7 @@ describe('AspectRatio Component', () => {
 
   it('should only match children through the style attribute in the fallback', () => {
     const css: string = jest.requireActual('fs').readFileSync('aspect-ratio.css', 'utf8');
-    const [modern, fallback] = css.split('@supports not ((view-transition-name');
+    const [modern, fallback] = css.split('@supports not (color: if(style(');
     // `[style] > child` restyles the whole page when the inline style of <body> changes.
     expect(modern).not.toMatch(/^\s*\[style[^{,]*>/m);
     expect(fallback).toContain('[style*="--aspect-ratio"] > :first-child');
